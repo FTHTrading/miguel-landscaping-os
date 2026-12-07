@@ -37,8 +37,8 @@ export function SocialStudioPanel({
   const [staging, setStaging] = useState(false);
 
   const selectedJob = jobs.find((j) => j.id === selectedJobId);
-  const beforeUrl = selectedJob?.before_photo_url || '/images/before-lawn.svg';
-  const afterUrl = selectedJob?.after_photo_url || '/images/after-lawn.svg';
+  const beforeUrl = selectedJob?.before_photo_url || '/images/before-lawn.jpg';
+  const afterUrl = selectedJob?.after_photo_url || '/images/after-lawn.jpg';
 
   useEffect(() => {
     const canvas = canvasRef.current;

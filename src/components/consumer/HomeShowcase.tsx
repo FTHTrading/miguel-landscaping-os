@@ -16,6 +16,7 @@ import { NEIGHBORHOODS, SERVICE_CATALOG } from '@/lib/neighborhoods';
 import { formatUsdCompact } from '@/lib/money';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
 import { InstantQuoteForm } from './InstantQuoteForm';
+import { PortfolioGallery } from './PortfolioGallery';
 
 export function HomeShowcase() {
   const { lang, t } = useApp();
@@ -89,7 +90,7 @@ export function HomeShowcase() {
 
             <div className="lg:col-span-6 relative min-h-[340px] lg:min-h-[540px]">
               <img
-                src="/images/hero-st-cloud.svg"
+                src="/images/hero-st-cloud.jpg"
                 alt="St. Cloud lakefront St. Augustine lawn and royal palms"
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -116,6 +117,9 @@ export function HomeShowcase() {
 
       {/* Interactive Before & After Lawn Slider */}
       <BeforeAfterSlider />
+
+      {/* Central Florida Editorial Photo Portfolio */}
+      <PortfolioGallery />
 
       {/* Transparent Services + 30-Second Quote */}
       <section className="max-w-7xl mx-auto px-4 py-12">
@@ -168,7 +172,7 @@ export function HomeShowcase() {
           </div>
           <div className="lg:col-span-5 glass-card rounded-3xl overflow-hidden">
             <img
-              src="/images/lake-nona-palms.svg"
+              src="/images/lake-nona-palms.jpg"
               alt="Lake Nona Roebelenii palms and travertine patio"
               className="w-full h-64 object-cover"
             />

@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 
 const Schema = z.object({
   jobId: z.string().min(2),
-  photoUrl: z.string().default('/images/after-lawn.svg'),
+  photoUrl: z.string().default('/images/after-lawn.jpg'),
 });
 
 export async function POST(req: NextRequest) {

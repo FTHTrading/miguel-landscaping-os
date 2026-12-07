@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   CloudRain,
   Database,
+  FileText,
   Image as ImageIcon,
   KeyRound,
   LayoutDashboard,
@@ -369,13 +370,22 @@ export function AdminCommandCenter() {
           })}
         </div>
 
-        <Link
-          href="/setup"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold glass-elevated text-[var(--accent-gold)] hover:border-[var(--accent-gold)]"
-        >
-          <Rocket className="w-4 h-4" />
-          <span>White-Label Setup Wizard</span>
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/downloads"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold glass-elevated text-[var(--accent-emerald)] hover:border-[var(--accent-emerald)]"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Fillable PDFs</span>
+          </Link>
+          <Link
+            href="/setup"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold glass-elevated text-[var(--accent-gold)] hover:border-[var(--accent-gold)]"
+          >
+            <Rocket className="w-4 h-4" />
+            <span>White-Label Setup Wizard</span>
+          </Link>
+        </div>
       </div>
 
       {activeTab === 'routes' && data && (
@@ -526,6 +536,12 @@ export function AdminCommandCenter() {
                       {formatUsd(toBigIntCents(lead.estimated_min_cents))}–
                       {formatUsd(toBigIntCents(lead.estimated_max_cents))}
                     </div>
+                    <a
+                      href={`/api/pdfs/proposal?leadId=${encodeURIComponent(lead.id)}`}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold glass-card text-[var(--text-primary)]"
+                    >
+                      PDF Proposal
+                    </a>
                     {lead.status !== 'converted' ? (
                       <button
                         type="button"

@@ -63,7 +63,7 @@ export function AreaPageClient({ area }: { area: NeighborhoodDefinition }) {
 
           <div className="lg:col-span-5">
             <img
-              src="/images/lake-nona-palms.svg"
+              src="/images/lake-nona-palms.jpg"
               alt={`${area.name} landscaping showcase`}
               className="w-full h-72 object-cover rounded-2xl border border-[var(--border-glass)]"
             />

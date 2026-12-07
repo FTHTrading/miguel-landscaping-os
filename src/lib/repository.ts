@@ -640,7 +640,7 @@ export async function loadSampleScenario() {
 
   // Attach sample verified photos to job_demo_02 and mark completed + invoice
   await db.execute(
-    `UPDATE jobs SET status = 'completed', before_photo_url = '/images/before-lawn.svg', after_photo_url = '/images/after-lawn.svg', completed_at = ? WHERE id = ?`,
+    `UPDATE jobs SET status = 'completed', before_photo_url = '/images/before-lawn.jpg', after_photo_url = '/images/after-lawn.jpg', completed_at = ? WHERE id = ?`,
     [now, 'job_demo_02'],
   );
   await createInvoiceForJob('job_demo_02', 0n, 1500n);
@@ -661,7 +661,7 @@ export async function loadSampleScenario() {
   // Stage 1 sample approval item
   await db.execute(
     `INSERT INTO outbound_approvals (id, approval_code, channel, recipient, language, subject_or_title, body_text, media_url, related_entity_type, related_entity_id, status, created_at)
-     VALUES (?, ?, 'social_instagram', 'Instagram @miguelslandscapingfl', 'es', ?, ?, '/images/after-lawn.svg', 'job', 'job_demo_02', 'pending_approval', ?)`,
+     VALUES (?, ?, 'social_instagram', 'Instagram @miguelslandscapingfl', 'es', ?, ?, '/images/after-lawn.jpg', 'job', 'job_demo_02', 'pending_approval', ?)`,
     [
       newId('apr'),
       newApprovalCode(),

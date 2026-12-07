@@ -74,6 +74,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/downloads" className="hover:text-[var(--accent-emerald)]">
+                Fillable PDF Kit (/downloads)
+              </Link>
+            </li>
+            <li>
               <Link href="/admin" className="hover:text-[var(--accent-emerald)]">
                 {t.nav.admin}
               </Link>

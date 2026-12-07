@@ -3,12 +3,16 @@ const SHELL_ASSETS = [
   '/',
   '/portal',
   '/crew',
+  '/downloads',
   '/manifest.webmanifest',
   '/icons/icon.svg',
-  '/images/hero-st-cloud.svg',
-  '/images/before-lawn.svg',
-  '/images/after-lawn.svg',
-  '/images/lake-nona-palms.svg',
+  '/images/hero-st-cloud.jpg',
+  '/images/before-lawn.jpg',
+  '/images/after-lawn.jpg',
+  '/images/lake-nona-palms.jpg',
+  '/images/waterfront-estate.jpg',
+  '/images/twilight-palms.jpg',
+  '/images/paver-hardscape.jpg',
 ];
 
 self.addEventListener('install', (event) => {

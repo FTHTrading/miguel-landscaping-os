@@ -8,12 +8,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npx tsx --test tests/core.test.ts"
+    "test": "npx tsx tests/core.test.ts",
+    "generate:pdfs": "npx tsx scripts/generate-pdfs.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.43.1",
     "lucide-react": "^0.511.0",
     "next": "15.5.29",
+    "pdf-lib": "^1.17.1",
     "pg": "^8.16.0",
     "qrcode": "^1.5.4",
     "react": "19.1.0",

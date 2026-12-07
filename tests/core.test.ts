@@ -18,6 +18,8 @@ import { DICTIONARY } from '../src/lib/i18n/dictionary';
 import { NEIGHBORHOODS, SERVICE_CATALOG, estimateQuoteCents } from '../src/lib/neighborhoods';
 import { appendProvenanceRecord, verifyProvenanceChain } from '../src/lib/provenance';
 import { getBrandSettings, updateBrandSettings } from '../src/lib/repository';
+import { PDF_CATALOG, generateFillablePdf } from '../src/lib/pdf-generator';
+import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
 
 test('money.ts enforces exact BigInt integer arithmetic with zero float drift', () => {
@@ -160,4 +162,42 @@ test('brand_settings read and update roundtrip cleanly', async () => {
   });
   assert.equal(updated.id, 'primary');
   assert.equal(updated.company_name, initial.company_name);
+});
+
+test('all 5 interactive AcroForm PDFs build cleanly with >= 8 fillable fields and static assets exist', async () => {
+  for (const meta of PDF_CATALOG) {
+    const bytes = await generateFillablePdf(meta.docType, {
+      clientName: 'Sofia Morales',
+      address: '1420 Lakeshore Blvd, St. Cloud FL',
+      estimatedAmount: '$65.00',
+    });
+    assert.equal(Buffer.from(bytes.slice(0, 5)).toString('ascii'), '%PDF-');
+    const loaded = await PDFDocument.load(bytes);
+    const fields = loaded.getForm().getFields();
+    assert.ok(
+      fields.length >= 8,
+      `Expected >= 8 interactive AcroForm fields in ${meta.docType}, got ${fields.length}`,
+    );
+
+    const staticPath = path.join(process.cwd(), 'public', 'downloads', meta.filename);
+    assert.ok(fs.existsSync(staticPath), `Missing static PDF ${staticPath}`);
+  }
+
+  const requiredJpgs = [
+    'hero-st-cloud.jpg',
+    'waterfront-estate.jpg',
+    'twilight-palms.jpg',
+    'lake-nona-palms.jpg',
+    'paver-hardscape.jpg',
+    'before-lawn.jpg',
+    'after-lawn.jpg',
+  ];
+  for (const imgName of requiredJpgs) {
+    const full = path.join(process.cwd(), 'public', 'images', imgName);
+    assert.ok(fs.existsSync(full), `Missing photo ${full}`);
+    const data = fs.readFileSync(full);
+    assert.ok(data.length > 20_000, `Photo ${imgName} unexpectedly small`);
+    assert.equal(data[0], 0xff, `Photo ${imgName} missing JPEG magic byte 0xFF`);
+    assert.equal(data[1], 0xd8, `Photo ${imgName} missing JPEG magic byte 0xD8`);
+  }
 });
