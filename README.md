@@ -56,7 +56,8 @@ flowchart LR
 ```
 
 ### Core Modules Included
-- **Trilingual Consumer App (`/`) & 7 Neighborhood SEO/GEO/AEO Pages (`/areas/[slug]`):** Instant `EN | ES | PT` toggle, interactive Before/After drag slider, 30-second quote calculator with yard photo upload, live Central Florida radar bar, editable seasonal promo banner, `llms.txt`, `.well-known/ai-plugin.json`, and JSON-LD schemas.
+- **Trilingual Consumer App (`/`) & 7 Neighborhood SEO/GEO/AEO Pages (`/areas/[slug]`):** Instant `EN | ES | PT` toggle, high-resolution Central Florida estate portfolio gallery, interactive Before/After drag slider, 30-second quote calculator with yard photo upload, live Central Florida radar bar, editable seasonal promo banner, `llms.txt`, `.well-known/ai-plugin.json`, and JSON-LD schemas.
+- **Executive Fillable AcroForm PDF Suite (`/downloads` & `public/downloads/`):** 5 interactive, fillable, print-ready PDFs with embedded photography and live QR codes (`01-residential-proposal-and-agreement.pdf`, `02-hoa-compliance-and-turf-inspection.pdf`, `03-hurricane-palm-prep-checklist.pdf`, `04-crew-equipment-daily-log.pdf`, `05-homeowner-welcome-and-referral-pack.pdf`) — downloadable blank or 1-click pre-filled from any lead/job.
 - **Homeowner Client Portal (`/portal` & `/invoices/[id]`):** Live crew status timeline, verified Before/After photos, integer-cent crew tipping, direct Stripe Checkout rail, 1-tap add-ons, neighbor referral codes, and printable PDF statements.
 - **Crew Field Operations (`/crew` & `/tap/[tagType]/[tagId]`):** High-contrast big buttons for outdoor sun, 1-tap Google Maps GPS launch, offline IndexedDB photo queue for dead zones, and instant NFC tag resolution for crew badges, zero-turn mowers, and yard signs.
 - **Back-Office Command Center (`/admin` & `/setup`):**

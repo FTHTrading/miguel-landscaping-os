@@ -16,6 +16,7 @@ export function Navbar() {
     { href: '/', label: t.nav.home },
     { href: '/portal', label: t.nav.portal },
     { href: '/crew', label: t.nav.crew },
+    { href: '/downloads', label: 'PDF Kit' },
     { href: '/admin', label: t.nav.admin },
     { href: '/setup', label: 'Setup' },
   ];

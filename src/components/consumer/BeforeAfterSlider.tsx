@@ -26,7 +26,7 @@ export function BeforeAfterSlider() {
         <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden select-none">
           {/* After layer (full width underneath) */}
           <img
-            src="/images/after-lawn.svg"
+            src="/images/after-lawn.jpg"
             alt={t.slider.afterLabel}
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -36,7 +36,7 @@ export function BeforeAfterSlider() {
             style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
           >
             <img
-              src="/images/before-lawn.svg"
+              src="/images/before-lawn.jpg"
               alt={t.slider.beforeLabel}
               className="w-full h-full object-cover"
             />
