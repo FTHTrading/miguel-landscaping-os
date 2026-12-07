@@ -1,0 +1,31 @@
+{
+  "packageId": "com.miguelslandscaping.orlando",
+  "host": "miguelslandscaping.com",
+  "name": "Miguel's Landscaping",
+  "launcherName": "Miguel's Lawn",
+  "display": "standalone",
+  "themeColor": "#1B5E20",
+  "navigationColor": "#0B0E11",
+  "backgroundColor": "#F3F6FA",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://miguelslandscaping.com/icons/icon.svg",
+  "maskableIconUrl": "https://miguelslandscaping.com/icons/icon.svg",
+  "shortcuts": [
+    {
+      "name": "Client Portal",
+      "short_name": "Portal",
+      "url": "/portal",
+      "chosenIconUrl": "https://miguelslandscaping.com/icons/icon.svg"
+    },
+    {
+      "name": "Crew Field View",
+      "short_name": "Crew",
+      "url": "/crew",
+      "chosenIconUrl": "https://miguelslandscaping.com/icons/icon.svg"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1
+}

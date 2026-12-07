@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+build/
+data/
+public/uploads/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+android/

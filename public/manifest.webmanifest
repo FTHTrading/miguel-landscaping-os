@@ -1,0 +1,35 @@
+{
+  "name": "Miguel's Landscaping — St. Cloud & Orlando",
+  "short_name": "Miguel's Lawn",
+  "description": "Trilingual Central Florida landscaping portal, 30-second yard quotes, NFC crew check-in, and homeowner service history.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#1B5E20",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Client Portal",
+      "short_name": "Portal",
+      "url": "/portal"
+    },
+    {
+      "name": "Crew Field App",
+      "short_name": "Crew",
+      "url": "/crew"
+    },
+    {
+      "name": "Admin Desk",
+      "short_name": "Admin",
+      "url": "/admin"
+    }
+  ]
+}

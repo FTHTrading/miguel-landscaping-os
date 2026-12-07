@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="alabaster"] {
+  --bg-canvas: linear-gradient(155deg, #e9eff6 0%, #f3f6fa 45%, #f7f9fb 100%);
+  --bg-solid: #f3f6fa;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-muted: #e9eff6;
+  --border-glass: rgba(27, 94, 32, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #526075;
+  --accent-emerald: #1b5e20;
+  --accent-emerald-hover: #144718;
+  --accent-gold: #e8731c;
+  --accent-gold-soft: rgba(232, 115, 28, 0.12);
+  --accent-emerald-soft: rgba(27, 94, 32, 0.1);
+  --shadow-glass: 0 18px 45px -18px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="obsidian"] {
+  --bg-canvas: linear-gradient(155deg, #0b0e11 0%, #11161c 50%, #13181e 100%);
+  --bg-solid: #0b0e11;
+  --surface-glass: rgba(19, 24, 30, 0.82);
+  --surface-elevated: rgba(24, 31, 39, 0.95);
+  --surface-muted: #1b222b;
+  --border-glass: rgba(203, 213, 225, 0.16);
+  --border-strong: rgba(203, 213, 225, 0.28);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-emerald: #34a853;
+  --accent-emerald-hover: #2c9147;
+  --accent-gold: #d97736;
+  --accent-gold-soft: rgba(217, 119, 54, 0.18);
+  --accent-emerald-soft: rgba(52, 168, 83, 0.14);
+  --shadow-glass: 0 22px 50px -18px rgba(0, 0, 0, 0.65);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-canvas);
+  background-color: var(--bg-solid);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-glass);
+}
+
+.btn-emerald {
+  background-color: var(--accent-emerald);
+  color: #ffffff;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-emerald:hover {
+  background-color: var(--accent-emerald-hover);
+}
+
+.btn-copper {
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.btn-copper:hover {
+  opacity: 0.92;
+}
