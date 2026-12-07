@@ -9,7 +9,7 @@ import type { LangCode } from '@/lib/i18n/types';
 
 export function Navbar() {
   const pathname = usePathname();
-  const { lang, setLang, t, theme, toggleTheme } = useApp();
+  const { lang, setLang, t, theme, toggleTheme, brand } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -17,6 +17,7 @@ export function Navbar() {
     { href: '/portal', label: t.nav.portal },
     { href: '/crew', label: t.nav.crew },
     { href: '/admin', label: t.nav.admin },
+    { href: '/setup', label: 'Setup' },
   ];
 
   const langs: Array<{ code: LangCode; label: string }> = [
@@ -34,10 +35,10 @@ export function Navbar() {
           </div>
           <div className="leading-tight">
             <div className="font-display font-bold text-base sm:text-lg tracking-tight text-[var(--text-primary)]">
-              {t.brand.name}
+              {brand.company_name || t.brand.name}
             </div>
             <div className="text-[11px] font-medium text-[var(--text-muted)] hidden sm:block">
-              {t.brand.heritageBadge}
+              {brand.heritage_badge || t.brand.heritageBadge}
             </div>
           </div>
         </Link>

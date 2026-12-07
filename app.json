@@ -1,0 +1,26 @@
+{
+  "name": "Miguel's Landscaping Operating System",
+  "description": "All-in-a-bag Trilingual Landscaping OS for St. Cloud & Greater Orlando — NFC/QR Field Ops, Live Radar Rain-Shifter, Telnyx AI Concierge, Encrypted API Vault & Google Play PWA.",
+  "repository": "https://github.com/FTHTrading/miguel-landscaping-os",
+  "keywords": [
+    "landscaping",
+    "nextjs",
+    "trilingual",
+    "nfc",
+    "telnyx",
+    "pwa",
+    "central-florida",
+    "orlando"
+  ],
+  "env": {
+    "VAULT_MASTER_KEY": {
+      "description": "32-byte encryption key for the Connections & Keys Vault (auto-generated).",
+      "generator": "secret"
+    },
+    "NEXT_PUBLIC_SITE_URL": {
+      "description": "Public HTTPS origin for SEO canonical URLs, NFC deep links, and llms.txt.",
+      "required": false
+    }
+  },
+  "addons": ["heroku-postgresql:essential-0"]
+}

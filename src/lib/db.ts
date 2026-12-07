@@ -260,6 +260,17 @@ const SCHEMA_STATEMENTS = [
     signature_hex TEXT NOT NULL,
     created_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS brand_settings (
+    id TEXT PRIMARY KEY,
+    company_name TEXT NOT NULL,
+    heritage_badge TEXT NOT NULL,
+    primary_city TEXT NOT NULL,
+    service_area TEXT NOT NULL,
+    phone_display TEXT NOT NULL,
+    default_language TEXT NOT NULL DEFAULT 'en',
+    accent_preset TEXT NOT NULL DEFAULT 'emerald',
+    updated_at TEXT NOT NULL
+  )`,
 ];
 
 const DEFAULT_VAULT_SLOTS = [
@@ -316,6 +327,28 @@ export async function getDb(): Promise<DbAdapter> {
             [slot.key, slot.name, slot.category, now],
           );
         }
+      }
+
+      const brandRows = await adapterInstance!.query<{ id: string }>(
+        'SELECT id FROM brand_settings WHERE id = ?',
+        ['primary'],
+      );
+      if (brandRows.length === 0) {
+        await adapterInstance!.execute(
+          `INSERT INTO brand_settings (id, company_name, heritage_badge, primary_city, service_area, phone_display, default_language, accent_preset, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            'primary',
+            "Miguel's Landscaping",
+            'Central Florida Craft Since 2006',
+            'St. Cloud & Greater Orlando, FL',
+            'Osceola & Orange Counties, FL',
+            '(407) 555-0194',
+            'en',
+            'emerald',
+            now,
+          ],
+        );
       }
     })();
   }

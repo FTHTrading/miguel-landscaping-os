@@ -1,0 +1,38 @@
+name: Build Android Google Play TWA Bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_domain:
+        description: 'Production HTTPS domain (e.g. miguelslandscaping.com)'
+        required: true
+        default: 'miguelslandscaping.com'
+
+jobs:
+  package-twa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 & Java 17
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare TWA manifest with target domain
+        run: |
+          sed -i "s/miguelslandscaping.com/${{ inputs.production_domain }}/g" android-twa/twa-manifest.json
+          cat android-twa/twa-manifest.json
+
+      - name: Upload prepared TWA manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-twa-manifest
+          path: android-twa/twa-manifest.json

@@ -671,3 +671,199 @@ export async function loadSampleScenario() {
     ],
   );
 }
+
+export interface BrandSettingsRecord {
+  id: string;
+  company_name: string;
+  heritage_badge: string;
+  primary_city: string;
+  service_area: string;
+  phone_display: string;
+  default_language: 'en' | 'es' | 'pt';
+  accent_preset: 'emerald' | 'coastal' | 'copper';
+  updated_at: string;
+}
+
+export async function getBrandSettings(): Promise<BrandSettingsRecord> {
+  const db = await getDb();
+  const rows = await db.query<BrandSettingsRecord>(
+    'SELECT * FROM brand_settings WHERE id = ? LIMIT 1',
+    ['primary'],
+  );
+  return rows[0];
+}
+
+export async function updateBrandSettings(input: {
+  company_name: string;
+  heritage_badge: string;
+  primary_city: string;
+  service_area: string;
+  phone_display: string;
+  default_language: 'en' | 'es' | 'pt';
+  accent_preset: 'emerald' | 'coastal' | 'copper';
+}): Promise<BrandSettingsRecord> {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  await db.execute(
+    `UPDATE brand_settings
+     SET company_name = ?, heritage_badge = ?, primary_city = ?, service_area = ?, phone_display = ?, default_language = ?, accent_preset = ?, updated_at = ?
+     WHERE id = ?`,
+    [
+      input.company_name,
+      input.heritage_badge,
+      input.primary_city,
+      input.service_area,
+      input.phone_display,
+      input.default_language,
+      input.accent_preset,
+      now,
+      'primary',
+    ],
+  );
+  return getBrandSettings();
+}
+
+export async function createQuickClientAndJob(input: {
+  clientName: string;
+  phone: string;
+  email?: string;
+  preferredLanguage?: 'en' | 'es' | 'pt';
+  address: string;
+  neighborhoodSlug: string;
+  serviceType: string;
+  title: string;
+  scheduledDate: string;
+  scheduledWindow?: string;
+  priceCents: bigint;
+  crewId?: string | null;
+}) {
+  const db = await getDb();
+  const now = new Date().toISOString();
+  const clientId = newId('cli');
+  const propertyId = newId('prop');
+  const area = getNeighborhoodBySlug(input.neighborhoodSlug);
+  const referralCode = `${(area?.name || 'FL').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8)}-${clientId.slice(-4).toUpperCase()}`;
+
+  await db.execute(
+    `INSERT INTO clients (id, name, email, phone, preferred_language, referral_code, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [
+      clientId,
+      input.clientName,
+      input.email || '',
+      input.phone,
+      input.preferredLanguage || 'en',
+      referralCode,
+      now,
+    ],
+  );
+
+  await db.execute(
+    `INSERT INTO properties (id, client_id, address, city, zip, neighborhood_slug, turf_type, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, 'St. Augustine Floratam', ?)`,
+    [
+      propertyId,
+      clientId,
+      input.address,
+      area?.name || 'St. Cloud',
+      area?.zipCodes[0] || '34769',
+      input.neighborhoodSlug,
+      now,
+    ],
+  );
+
+  const jobRes = await createJob({
+    propertyId,
+    clientId,
+    crewId: input.crewId || null,
+    serviceType: input.serviceType,
+    title: input.title,
+    scheduledDate: input.scheduledDate,
+    scheduledWindow: input.scheduledWindow || '09:00 - 11:30',
+    priceCents: input.priceCents,
+  });
+
+  const tagId = newId('yard');
+  const deepLink = `/tap/yard/${propertyId}`;
+  await db.execute(
+    `INSERT INTO nfc_tags (id, tag_type, target_id, label, deep_link, created_at)
+     VALUES (?, 'yard', ?, ?, ?, ?)`,
+    [tagId, propertyId, `${input.address} Gate Tag`, deepLink, now],
+  );
+
+  return { clientId, propertyId, jobId: jobRes.id, tagId, deepLink };
+}
+
+export async function convertLeadToJobAndClient(
+  leadId: string,
+  crewId: string | null = null,
+  scheduledDate?: string,
+) {
+  const db = await getDb();
+  const rows = await db.query<{
+    id: string;
+    name: string;
+    phone: string;
+    email: string;
+    address: string;
+    neighborhood_slug: string;
+    service_type: string;
+    preferred_language: string;
+    estimated_min_cents: string | number;
+    status: string;
+  }>('SELECT * FROM leads WHERE id = ? LIMIT 1', [leadId]);
+
+  if (rows.length === 0) {
+    throw new Error('Lead not found');
+  }
+  const lead = rows[0];
+  const svc = getServiceById(lead.service_type);
+  const lang: 'en' | 'es' | 'pt' =
+    lead.preferred_language === 'es' || lead.preferred_language === 'pt'
+      ? lead.preferred_language
+      : 'en';
+  const targetDate = scheduledDate || new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+  const created = await createQuickClientAndJob({
+    clientName: lead.name,
+    phone: lead.phone,
+    email: lead.email || '',
+    preferredLanguage: lang,
+    address: lead.address,
+    neighborhoodSlug: lead.neighborhood_slug,
+    serviceType: lead.service_type,
+    title: svc.name.en,
+    scheduledDate: targetDate,
+    priceCents: toBigIntCents(lead.estimated_min_cents),
+    crewId,
+  });
+
+  await db.execute("UPDATE leads SET status = 'converted' WHERE id = ?", [leadId]);
+  await appendProvenanceRecord('lead_converted_to_job', 'lead', leadId, created);
+  return created;
+}
+
+export async function getInvoiceById(invoiceId: string) {
+  const db = await getDb();
+  const rows = await db.query<Record<string, unknown>>(
+    `SELECT i.*, c.name AS client_name, c.email AS client_email, c.phone AS client_phone,
+            p.address, p.city, p.zip, p.turf_type,
+            j.title AS job_title, j.scheduled_date, j.completed_at, j.before_photo_url, j.after_photo_url
+     FROM invoices i
+     JOIN clients c ON c.id = i.client_id
+     JOIN jobs j ON j.id = i.job_id
+     JOIN properties p ON p.id = j.property_id
+     WHERE i.id = ? LIMIT 1`,
+    [invoiceId],
+  );
+  if (rows.length === 0) return null;
+  const r = rows[0];
+  return {
+    ...r,
+    subtotal_cents: String(r.subtotal_cents),
+    discount_cents: String(r.discount_cents),
+    tax_cents: String(r.tax_cents),
+    tip_cents: String(r.tip_cents),
+    total_cents: String(r.total_cents),
+  };
+}

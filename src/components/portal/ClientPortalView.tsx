@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   CheckCircle2,
   Clock,
   CreditCard,
   Gift,
   PlusCircle,
+  Printer,
   Search,
   ShieldCheck,
   Sparkles,
@@ -330,17 +332,35 @@ export function ClientPortalView() {
                             </div>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => launchCheckout(inv.id)}
-                            className="w-full py-2.5 rounded-xl font-display font-bold text-sm btn-copper cursor-pointer"
-                          >
-                            {t.portal.payNowBtn} · {formatUsd(toBigIntCents(inv.total_cents))}
-                          </button>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => launchCheckout(inv.id)}
+                              className="flex-1 py-2.5 rounded-xl font-display font-bold text-sm btn-copper cursor-pointer"
+                            >
+                              {t.portal.payNowBtn} · {formatUsd(toBigIntCents(inv.total_cents))}
+                            </button>
+                            <Link
+                              href={`/invoices/${inv.id}`}
+                              className="px-3 py-2.5 rounded-xl text-xs font-bold glass-card text-[var(--text-primary)] inline-flex items-center gap-1"
+                            >
+                              <Printer className="w-3.5 h-3.5" />
+                              <span>PDF</span>
+                            </Link>
+                          </div>
                         </>
                       ) : (
-                        <div className="text-xs font-bold text-[var(--accent-emerald)] uppercase">
-                          {t.portal.paidBadge}
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs font-bold text-[var(--accent-emerald)] uppercase">
+                            {t.portal.paidBadge}
+                          </div>
+                          <Link
+                            href={`/invoices/${inv.id}`}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--text-secondary)] underline"
+                          >
+                            <Printer className="w-3.5 h-3.5" />
+                            <span>Statement PDF</span>
+                          </Link>
                         </div>
                       )}
                     </div>

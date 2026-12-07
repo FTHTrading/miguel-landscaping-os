@@ -17,6 +17,8 @@ import { decryptSecretJson, encryptSecretJson } from '../src/lib/crypto';
 import { DICTIONARY } from '../src/lib/i18n/dictionary';
 import { NEIGHBORHOODS, SERVICE_CATALOG, estimateQuoteCents } from '../src/lib/neighborhoods';
 import { appendProvenanceRecord, verifyProvenanceChain } from '../src/lib/provenance';
+import { getBrandSettings, updateBrandSettings } from '../src/lib/repository';
+import QRCode from 'qrcode';
 
 test('money.ts enforces exact BigInt integer arithmetic with zero float drift', () => {
   assert.equal(toCents(65n), 6500n);
@@ -133,4 +135,29 @@ test('UI components and i18n copy contain zero forbidden crypto jargon and zero 
       }
     }
   }
+});
+
+test('qrcode generates valid SVG for NFC touchpoint URLs', async () => {
+  const svg = await QRCode.toString('https://miguelslandscaping.com/tap/yard/prop_demo_01', {
+    type: 'svg',
+    margin: 1,
+  });
+  assert.ok(svg.includes('<svg'));
+  assert.ok(svg.includes('</svg>'));
+});
+
+test('brand_settings read and update roundtrip cleanly', async () => {
+  const initial = await getBrandSettings();
+  assert.ok(initial.company_name.length > 0);
+  const updated = await updateBrandSettings({
+    company_name: initial.company_name,
+    heritage_badge: initial.heritage_badge,
+    primary_city: initial.primary_city,
+    service_area: initial.service_area,
+    phone_display: initial.phone_display,
+    default_language: 'en',
+    accent_preset: 'emerald',
+  });
+  assert.equal(updated.id, 'primary');
+  assert.equal(updated.company_name, initial.company_name);
 });

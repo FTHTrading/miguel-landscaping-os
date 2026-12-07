@@ -251,3 +251,15 @@ export const provenanceRecords = pgTable('provenance_records', {
   signatureHex: text('signature_hex').notNull(),
   createdAt: text('created_at').notNull(),
 });
+
+export const brandSettings = pgTable('brand_settings', {
+  id: text('id').primaryKey(),
+  companyName: text('company_name').notNull(),
+  heritageBadge: text('heritage_badge').notNull(),
+  primaryCity: text('primary_city').notNull(),
+  serviceArea: text('service_area').notNull(),
+  phoneDisplay: text('phone_display').notNull(),
+  defaultLanguage: text('default_language').notNull().default('en'),
+  accentPreset: text('accent_preset').notNull().default('emerald'),
+  updatedAt: text('updated_at').notNull(),
+});

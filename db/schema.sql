@@ -218,6 +218,18 @@ CREATE TABLE IF NOT EXISTS provenance_records (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS brand_settings (
+  id TEXT PRIMARY KEY,
+  company_name TEXT NOT NULL,
+  heritage_badge TEXT NOT NULL,
+  primary_city TEXT NOT NULL,
+  service_area TEXT NOT NULL,
+  phone_display TEXT NOT NULL,
+  default_language TEXT NOT NULL DEFAULT 'en',
+  accent_preset TEXT NOT NULL DEFAULT 'emerald',
+  updated_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_jobs_scheduled_date ON jobs(scheduled_date);
 CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
 CREATE INDEX IF NOT EXISTS idx_approvals_status ON outbound_approvals(status);

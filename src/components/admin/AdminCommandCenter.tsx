@@ -3,12 +3,18 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  Bot,
   CheckCircle2,
   CloudRain,
   Database,
+  Image as ImageIcon,
   KeyRound,
+  LayoutDashboard,
+  MapPin,
   Nfc,
   Plus,
+  QrCode,
+  Rocket,
   Send,
   ShieldCheck,
   Sparkles,
@@ -18,6 +24,10 @@ import {
 import { useApp } from '@/components/providers/AppProviders';
 import { formatUsd, toBigIntCents } from '@/lib/money';
 import { ConnectionsVaultDrawer } from './ConnectionsVaultDrawer';
+import { RouteDispatchBoard } from './RouteDispatchBoard';
+import { SocialStudioPanel } from './SocialStudioPanel';
+import { NfcPrintKitPanel } from './NfcPrintKitPanel';
+import { AgentControlDeck } from './AgentControlDeck';
 
 interface OverviewPayload {
   stats: {
@@ -35,9 +45,13 @@ interface OverviewPayload {
     title: string;
     address: string;
     city: string;
+    neighborhood_slug?: string;
     status: string;
     scheduled_date: string;
+    scheduled_window?: string;
     price_cents: string;
+    before_photo_url?: string;
+    after_photo_url?: string;
     crew_name: string | null;
   }>;
   crews: Array<{ id: string; name: string; lead_name: string; truck_label: string; status: string }>;
@@ -51,6 +65,7 @@ interface OverviewPayload {
     estimated_min_cents: string;
     estimated_max_cents: string;
     source: string;
+    status?: string;
   }>;
   approvals: Array<{
     id: string;
@@ -95,6 +110,9 @@ interface OverviewPayload {
 export function AdminCommandCenter() {
   const { t } = useApp();
   const [data, setData] = useState<OverviewPayload | null>(null);
+  const [activeTab, setActiveTab] = useState<'overview' | 'routes' | 'nfc' | 'social' | 'agents'>(
+    'overview',
+  );
   const [vaultOpen, setVaultOpen] = useState(false);
   const [commandInput, setCommandInput] = useState('');
   const [toast, setToast] = useState('');
@@ -208,6 +226,19 @@ export function AdminCommandCenter() {
     }
   };
 
+  const convertLead = async (leadId: string) => {
+    const res = await fetch(`/api/leads/${encodeURIComponent(leadId)}/convert`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ crewId: data?.crews[0]?.id || null }),
+    });
+    const json = await res.json();
+    if (res.ok && json.ok) {
+      setToast(`Converted lead to scheduled job (${json.jobId}) and provisioned Gate NFC Tag.`);
+      await loadOverview();
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       {/* Top Action Bar */}
@@ -309,7 +340,71 @@ export function AdminCommandCenter() {
         </div>
       )}
 
+      {/* Power Suite Tab Navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'overview' as const, label: 'Overview & Queue', icon: LayoutDashboard },
+            { id: 'routes' as const, label: 'Route Dispatch Map', icon: MapPin },
+            { id: 'nfc' as const, label: 'NFC & QR Print Kit', icon: QrCode },
+            { id: 'social' as const, label: 'Social Graphic Studio', icon: ImageIcon },
+            { id: 'agents' as const, label: 'Autonomous Agents', icon: Bot },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'btn-emerald shadow-sm'
+                    : 'glass-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Link
+          href="/setup"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold glass-elevated text-[var(--accent-gold)] hover:border-[var(--accent-gold)]"
+        >
+          <Rocket className="w-4 h-4" />
+          <span>White-Label Setup Wizard</span>
+        </Link>
+      </div>
+
+      {activeTab === 'routes' && data && (
+        <RouteDispatchBoard jobs={data.jobs} crews={data.crews} onCreated={loadOverview} />
+      )}
+
+      {activeTab === 'nfc' && data && <NfcPrintKitPanel tags={data.nfcTags} />}
+
+      {activeTab === 'social' && data && (
+        <SocialStudioPanel
+          jobs={data.jobs}
+          onStaged={async (msg) => {
+            setToast(msg);
+            await loadOverview();
+          }}
+        />
+      )}
+
+      {activeTab === 'agents' && (
+        <AgentControlDeck
+          onRefresh={async (msg) => {
+            setToast(msg);
+            await loadOverview();
+          }}
+        />
+      )}
+
       {/* Main Split: Outbound Approval Queue + Promo/Weather Controls */}
+      {activeTab === 'overview' && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-6">
           {/* Approval Queue */}
@@ -426,9 +521,24 @@ export function AdminCommandCenter() {
                       {lead.address} · {lead.neighborhood_slug} · {lead.source}
                     </div>
                   </div>
-                  <div className="text-xs font-bold text-[var(--accent-emerald)]">
-                    {formatUsd(toBigIntCents(lead.estimated_min_cents))}–
-                    {formatUsd(toBigIntCents(lead.estimated_max_cents))}
+                  <div className="flex items-center gap-2">
+                    <div className="text-xs font-bold text-[var(--accent-emerald)]">
+                      {formatUsd(toBigIntCents(lead.estimated_min_cents))}–
+                      {formatUsd(toBigIntCents(lead.estimated_max_cents))}
+                    </div>
+                    {lead.status !== 'converted' ? (
+                      <button
+                        type="button"
+                        onClick={() => convertLead(lead.id)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-bold btn-emerald cursor-pointer"
+                      >
+                        Convert to Job
+                      </button>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] text-[10px] font-bold uppercase">
+                        Converted
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}
@@ -567,6 +677,7 @@ export function AdminCommandCenter() {
           </div>
         </div>
       </div>
+      )}
 
       <ConnectionsVaultDrawer open={vaultOpen} onClose={() => setVaultOpen(false)} />
     </div>
