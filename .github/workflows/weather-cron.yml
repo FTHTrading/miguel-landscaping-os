@@ -1,0 +1,20 @@
+name: Central Florida Afternoon Radar Weather Check
+
+on:
+  schedule:
+    - cron: '*/30 15-23 * * *'
+  workflow_dispatch:
+
+jobs:
+  weather-shift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger live weather route-shifter if PRODUCTION_SITE_URL is configured
+        run: |
+          if [ -z "${{ secrets.PRODUCTION_SITE_URL }}" ]; then
+            echo "PRODUCTION_SITE_URL secret not set; skipping remote trigger."
+            exit 0
+          fi
+          curl -sf -X POST "${{ secrets.PRODUCTION_SITE_URL }}/api/agents/weather-shift" \
+            -H "Content-Type: application/json" \
+            -d '{"force":false}'

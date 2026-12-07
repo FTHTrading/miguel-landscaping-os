@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyBefore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#skyBefore)"/>
+  <!-- Central Florida Stucco Home -->
+  <rect x="170" y="130" width="660" height="220" fill="#E6DFD3"/>
+  <polygon points="130,135 500,55 870,135" fill="#8D7B6D"/>
+  <rect x="240" y="190" width="120" height="90" fill="#455A64"/>
+  <rect x="440" y="190" width="110" height="160" fill="#6D4C41"/>
+  <rect x="640" y="190" width="130" height="90" fill="#455A64"/>
+  <!-- Unedged Concrete Driveway -->
+  <polygon points="620,350 820,350 960,640 690,640" fill="#B0BEC5"/>
+  <!-- Patchy Overgrown Lawn -->
+  <polygon points="0,350 620,350 690,640 0,640" fill="#7A8B52"/>
+  <polygon points="820,350 1000,350 1000,640 960,640" fill="#7A8B52"/>
+  <!-- Dry/Weed Patches -->
+  <ellipse cx="220" cy="495" rx="115" ry="48" fill="#9E9D62"/>
+  <ellipse cx="450" cy="545" rx="95" ry="38" fill="#8E8B52"/>
+  <!-- Untrimmed Weeds & Overgrown Hedges -->
+  <path d="M160 355 Q195 280 230 355 Q270 290 310 355 Q360 275 410 355 Z" fill="#5D703A"/>
+  <path d="M600 370 Q625 340 650 420 Q670 390 685 490" stroke="#6B7F43" stroke-width="5" fill="none"/>
+  <path d="M40 590 L55 520 L70 590 M110 560 L124 495 L138 560 M320 510 L332 455 L345 510" stroke="#5D6B35" stroke-width="4" fill="none"/>
+  <!-- Faded Thin Mulch Bed -->
+  <path d="M160 350 H430 V385 H160 Z" fill="#8D7A6E"/>
+  <!-- Untrimmed Drooping Palm Fronds -->
+  <path d="M90 420 Q105 260 120 140" stroke="#6D5C4F" stroke-width="15" fill="none"/>
+  <path d="M120 140 Q60 175 45 245 Q85 200 120 140 Z" fill="#6F7D47"/>
+  <path d="M120 140 Q180 185 190 255 Q150 205 120 140 Z" fill="#8A7B47"/>
+</svg>

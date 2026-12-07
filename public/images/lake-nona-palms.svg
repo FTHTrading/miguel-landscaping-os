@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nonaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BEE3F8"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="poolWater" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#nonaSky)"/>
+  <!-- Zoysia Lawn Backdrop -->
+  <rect x="0" y="370" width="1200" height="330" fill="#2E7D32"/>
+  <rect x="0" y="420" width="1200" height="45" fill="#1B5E20" opacity="0.5"/>
+  <rect x="0" y="510" width="1200" height="45" fill="#1B5E20" opacity="0.5"/>
+  <rect x="0" y="600" width="1200" height="45" fill="#1B5E20" opacity="0.5"/>
+  <!-- Travertine Paver Patio & Pool -->
+  <polygon points="220,400 980,400 1100,660 100,660" fill="#EAE2D6"/>
+  <polygon points="340,445 860,445 920,605 280,605" fill="url(#poolWater)" stroke="#CBD5E1" stroke-width="6"/>
+  <!-- Sculpted Multi-Trunk Roebelenii Palms -->
+  <path d="M180 440 Q150 320 125 220 M180 440 Q190 310 210 215 M180 440 Q215 330 245 240" stroke="#6D584B" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g fill="#1E6B27">
+    <path d="M125 220 Q60 195 35 245 Q82 225 125 220 Z"/>
+    <path d="M125 220 Q175 180 215 215 Q165 210 125 220 Z"/>
+    <path d="M210 215 Q165 155 130 175 Q175 190 210 215 Z"/>
+    <path d="M210 215 Q265 165 295 205 Q250 202 210 215 Z"/>
+    <path d="M245 240 Q295 215 335 255 Q285 242 245 240 Z"/>
+  </g>
+  <path d="M1020 440 Q1000 310 980 210 M1020 440 Q1040 315 1065 225" stroke="#6D584B" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g fill="#226B2B">
+    <path d="M980 210 Q910 185 880 230 Q935 212 980 210 Z"/>
+    <path d="M980 210 Q1035 170 1075 205 Q1025 202 980 210 Z"/>
+    <path d="M1065 225 Q1125 195 1165 240 Q1115 228 1065 225 Z"/>
+  </g>
+  <!-- Architectural Tropical Borders -->
+  <ellipse cx="140" cy="465" rx="95" ry="34" fill="#4E342E"/>
+  <circle cx="115" cy="450" r="26" fill="#E8731C"/>
+  <circle cx="165" cy="455" r="22" fill="#2E7D32"/>
+  <ellipse cx="1055" cy="465" rx="95" ry="34" fill="#4E342E"/>
+  <circle cx="1030" cy="452" r="24" fill="#2E7D32"/>
+  <circle cx="1080" cy="450" r="24" fill="#E8731C"/>
+</svg>
